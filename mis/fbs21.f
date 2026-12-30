@@ -1,8 +1,10 @@
       SUBROUTINE FBS21 (BLOCK,Y,YN,NWDS)
+      USE, INTRINSIC :: ISO_C_BINDING, ONLY : C_INTPTR_T
 C
 C     FBS2 EXECUTES THE FORWARD/BACKWARD PASS FOR FBS IN RSP
 C                                                        ===
 C
+      INTEGER(KIND=C_INTPTR_T) LOCFX
       INTEGER          BLOCK(20),DBL,BUF(3),SUBNAM(2),BEGN,END
       REAL             Y(1),YN(1)
       DOUBLE PRECISION LJJ,L

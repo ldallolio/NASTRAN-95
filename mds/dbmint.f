@@ -1,4 +1,6 @@
       SUBROUTINE DBMINT
+      INCLUDE  'DSIOF.COM'
+      INTEGER(KIND=C_INTPTR_T) LOCFX
 C********************************************************************
 C     DBMINT - INITIALIZES ALL PARAMETERS AND THE FREE BLOCK CHAIN
 C              FOR THE IN-MEMORY DATA BASE.
@@ -37,7 +39,6 @@ C                   WORD  8 - OPEN FLAG FOR EXT. FILE (0,NO;1,YES)
 C               WORDS  9-10 - DMAP FILE NAME
 C               WORDS 11-16 - DMAP FILE TRAILER
 C********************************************************************
-      INCLUDE  'DSIOF.COM'
       COMMON / SYSTEM / ISYSBF, IWR
       COMMON / ZZZZZZ / MEM( 4 )
       IDBDIR = 0

@@ -10,7 +10,7 @@ C
      1       /XFIAT / FIAT(4)
      2       /SYSTEM/ SYS,NOUT,SKIP(21),ICFIAT
       DATA    MASK1 / 32767/
-C                     '7FFF'X
+C                     Z'7FFF'
 C
 C     SEARCH FIST FOR POINTERS TO FIAT.
 C

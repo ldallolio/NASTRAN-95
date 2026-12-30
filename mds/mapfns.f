@@ -25,12 +25,6 @@ C     ================
       COMPLF = NOT(I)
       RETURN
 C
-      ENTRY LOCFX (I)
-C     ===============
-      K = LQRO/1000
-      LOCFX = LOC(I)/K
-      RETURN
-C
       ENTRY LSHIFT (I,J)
 C     ==================
       LSHIFT = ISHFT(I,J)
@@ -51,4 +45,12 @@ C     ================
       XORF = IEOR (I,J)
       RETURN
 C
+      END
+      FUNCTION LOCFX (I)
+      USE, INTRINSIC :: ISO_C_BINDING, ONLY : C_INTPTR_T
+      INTEGER(KIND=C_INTPTR_T) LOCFX
+      COMMON /MACHIN/ M(3), LQRO
+      K = LQRO/1000
+      LOCFX = LOC(I) / INT(K, C_INTPTR_T)
+      RETURN
       END

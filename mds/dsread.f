@@ -1,7 +1,7 @@
       SUBROUTINE DSREAD ( IUNIT, BUFF, LEN, IREC )
+      INCLUDE          'DSIOF.COM'
       INTEGER           BUFF( LEN )
       COMMON / SYSTEM / SYSBUF, IWR
-      INCLUDE          'DSIOF.COM'
       IF ( IREC  .LT. 0 ) GO TO 701
 c      PRINT *,' DSREAD,LEN,IREC,IUNIT=',LEN,IREC,IUNIT
       ISTAT=0

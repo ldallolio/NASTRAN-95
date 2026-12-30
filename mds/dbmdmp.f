@@ -1,8 +1,8 @@
       SUBROUTINE DBMDMP
+      INCLUDE 'DSIOF.COM'
 C********************************************************************
 C     DBMDMP - DUMPS THE IN MEMORY DATA BASE DIRECTORY
 C********************************************************************
-      INCLUDE 'DSIOF.COM'
       COMMON / ZZZZZZ / MEM(4)
       COMMON / SYSTEM / ISYSBF, IWR
       WRITE ( IWR, 900 ) IDBBAS, IDBFRE, IDBDIR, INDBAS, INDCLR, INDCBP

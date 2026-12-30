@@ -1,4 +1,5 @@
       SUBROUTINE DBMRLB ( INDEX )
+      INCLUDE   'DSIOF.COM'
 C********************************************************************
 C  DBMRLB  -   RELEASES AN IN-MEMORY BLOCK THAT IS CURRENTLY
 C              ALLOCATED AS THE LAST BLOCK OF AN IN-MEMORY FILE.
@@ -8,7 +9,6 @@ C              FILE WAS CLOSED--I.E., THE LAST BLOCK ALLOCATED FOR A
 C              FILE OPENED FOR WRITE IS NEVER USED BUT IT MUST HAVE
 C              BEEN ALLOCATED JUST IN CASE THE FILE IS NOT TO BE CLOSED.
 C********************************************************************
-      INCLUDE   'DSIOF.COM'
       COMMON / ZZZZZZ / MEM(4)
       COMMON / SYSTEM / ISYSBF, IWR
       INDEXL = INDEX

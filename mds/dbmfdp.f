@@ -1,11 +1,12 @@
       SUBROUTINE DBMFDP
+      INCLUDE  'DSIOF.COM'
+      INTEGER(KIND=C_INTPTR_T) LOCFX, IBASE
 C********************************************************************
 C     DBMFDP- DUMPS THE DIRECTORY CHAIN OF A GIVEN FILE.
 C             ARGUMENT IDIR IS THE IN-MEMORY DIRECTORY FOR THE FILE
 C********************************************************************
       COMMON / SYSTEM / ISYSBF, IWR
       INCLUDE  'ZZZZZZ.COM'
-      INCLUDE  'DSIOF.COM'
       IBASE  = LOCFX( MEM )
       IVAL2  = IBASE + FCB(  9, IFILEX )
       IVAL3  = IBASE + FCB( 10, IFILEX )

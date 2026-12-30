@@ -5,7 +5,7 @@
         COMMON / XXFIAT / IXFIAT( 19 )
         INTEGER*2         IUNIT
         COMMON / DSUNIT / IUNIT( 220 )
-        DATA  MASK / '00007FFF'X /
+        DATA  MASK / Z'00007FFF' /
         IF ( NAMFIL .EQ. LASNAM .AND. IFILEX .NE. 0 ) GO TO 20
         IFILEX = 0
         LIM = 2 * IFSTCA - 1

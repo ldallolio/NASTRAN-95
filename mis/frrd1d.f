@@ -106,7 +106,7 @@ C
       CALL FBS (MCORE,MCORE)
       CALL WRTTRL (MFX)
    98 ICORE(1) = 16777215
-C                16777215 = '00FFFFFF'X
+C                16777215 = Z'00FFFFFF'
       IFLAG = 1
 C
 C     STACK LOADS ONTO UDV

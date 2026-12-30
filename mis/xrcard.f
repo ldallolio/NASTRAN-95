@@ -84,7 +84,7 @@ C
    80 CONTINUE
       N = 73
    90 N = N - 1
-      IF (TYPE(N) .EQ. 0) GO TO 90
+      IF (N .GT. 1 .AND. TYPE(N) .EQ. 0) GO TO 90
       LAST  = N + 1
       IF (LAST .GT. 72) LAST = 72
       ALPHA = .FALSE.

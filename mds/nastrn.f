@@ -1,4 +1,7 @@
       PROGRAM NASTRN
+      USE, INTRINSIC :: ISO_C_BINDING, ONLY : C_INTPTR_T
+      INTEGER(KIND=C_INTPTR_T) LOCFX, LASTAD
+      INTEGER(KIND=C_INTPTR_T) IDBBAS, IDBADR, IBASBF
 C
       CHARACTER*80    VALUE
       CHARACTER*5     TMP
@@ -9,15 +12,16 @@ C
       COMMON / SOFDSN / SDSN(10)
       COMMON / LOGOUT / LOUT
       COMMON / RESDIC / IRDICT, IROPEN
-      COMMON / ZZZZZZ / IZ(400000000)
-      COMMON / DBM    / IDBBAS, IDBFRE, IDBDIR, INDBAS, INDCLR, INDCBP
+      COMMON / ZZZZZZ / IZ(500000000)
+      COMMON / DBM    / IDBFRE, IDBDIR, INDBAS, INDCLR, INDCBP
      &,                 NBLOCK, LENALC, IOCODE, IFILEX, NAME,   MAXALC
-     &,                 MAXBLK, MAXDSK, IDBLEN, IDBADR, IBASBF, INDDIR
+     &,                 MAXBLK, MAXDSK, IDBLEN, INDDIR
      &,                 NUMOPN, NUMCLS, NUMWRI, NUMREA, LENOPC
+     &,                 IDBBAS, IDBADR, IBASBF
       INCLUDE 'NASNAMES.COM'
       CHARACTER*80    SDSN
       EQUIVALENCE    ( ISYSTM, SYSTM )
-      LENOPC = 400000000
+      LENOPC = 500000000
 C
 C     SAVE STARTING CPU TIME AND WALL CLOCK TIME IN /SYSTEM/
 C
@@ -30,14 +34,36 @@ C
       LEN = 80
       VALUE = ' '
       CALL BTSTRP
-      CALL GETENV ( 'DBMEM', VALUE )
-      READ ( VALUE, * ) IDBLEN
+C     ==================================================================
+C     MEMORY PARTITIONING (OPEN CORE 'OCMEM' + IN-MEMORY DB 'DBMEM')
+C     By default, 50% of LENOPC is assigned to Open Core and 50% to the
+C     GINO In-Memory Database. Override via OCMEM / DBMEM env vars.
+C     ==================================================================
+      IOCMEM = 0
+      IDBLEN = 0
+      VALUE  = ' '
       CALL GETENV ( 'OCMEM', VALUE )
-      READ ( VALUE, * ) IOCMEM
-      IF ( IOCMEM .LE. LENOPC ) GO TO 10
-      PRINT *,' LARGEST VALUE FOR OPEN CORE ALLOWED IS:',LENOPC
-      CALL MESAGE ( -61, 0, 0 )
-10    IF ( IDBLEN .NE. 0 ) IDBLEN = LENOPC - IOCMEM
+      IF ( VALUE .NE. ' ' ) READ ( VALUE, *, ERR=5, END=5 ) IOCMEM
+    5 VALUE  = ' '
+      CALL GETENV ( 'DBMEM', VALUE )
+      IF ( VALUE .NE. ' ' ) READ ( VALUE, *, ERR=6, END=6 ) IDBLEN
+    6 CONTINUE
+      IF ( IOCMEM .LE. 0 .AND. IDBLEN .LE. 0 ) THEN
+        IOCMEM = LENOPC / 2
+        IDBLEN = LENOPC - IOCMEM
+      ELSE IF ( IOCMEM .LE. 0 ) THEN
+        IF ( IDBLEN .GE. LENOPC ) IDBLEN = LENOPC / 2
+        IOCMEM = LENOPC - IDBLEN
+      ELSE IF ( IDBLEN .LE. 0 ) THEN
+        IF ( IOCMEM .GE. LENOPC ) IOCMEM = LENOPC / 2
+        IDBLEN = LENOPC - IOCMEM
+      END IF
+      IF ( IOCMEM + IDBLEN .GT. LENOPC ) THEN
+        WRITE (*,*) 'NOTE: Scaling OCMEM+DBMEM to fit LENOPC=', LENOPC
+        IOCMEM = INT((DBLE(IOCMEM)/DBLE(IOCMEM+IDBLEN))*LENOPC)
+        IDBLEN = LENOPC - IOCMEM
+      END IF
+10    CONTINUE
       LASTAD = LOCFX( IZ( IOCMEM ) )
       IF ( IDBLEN .NE. 0 ) IDBADR = LOCFX( IZ( IOCMEM+1 ) )
       LENOPC = IOCMEM
@@ -51,7 +77,7 @@ C
       VALUE = ' '
       CALL GETENV ( 'DIRCTY', DIRTRY )
       LEN = INDEX( DIRTRY, ' ' ) - 1
-      DO 20 I = 1, 90
+      DO 20 I = 1, 89
       IF ( I .LE. 9 ) WRITE ( TMP, 901 ) I
       IF ( I .GT. 9 ) WRITE ( TMP, 902 ) I
 901   FORMAT('scr',I1)
@@ -60,8 +86,8 @@ C
 20    CONTINUE
       CALL GETENV ( 'LOGNM', LOG )
       DSNAMES(3) = LOG
-      CALL GETENV ( 'OPTPNM', OPTP )
-      DSNAMES(7)  = OPTP
+      CALL GET_ENVIRONMENT_VARIABLE ( 'OPTPNM', DSNAMES(7) )
+      IF ( DSNAMES(7) .EQ. ' ' ) DSNAMES(7) = 'none'
       CALL GETENV ( 'NPTPNM', NPTP )
       DSNAMES(8)  = NPTP
       CALL GETENV ( 'FTN11', OUT11 )
