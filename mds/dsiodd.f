@@ -1,17 +1,17 @@
       SUBROUTINE DSIODD
-      INCLUDE 'GINOX.COM'
       INCLUDE 'DSIOF.COM'
+      INCLUDE 'GINOX.COM'
       LGINOX = 5*NUMFCB + NUMSOF + 2
       LHALF  = 16
       LENDSP = 0
       LENWPB = 0
-      MASKH1 = 'FFFF0000'X
-      MASKH2 = '0000FFFF'X
-      MASKE1 = 'FF000000'X
-      MASKE2 = '00FF0000'X
-      MASKE3 = '0000FF00'X
-      MASKE4 = '000000FF'X
-      MCBMAS = '40000000'X
+      MASKH1 = INT(Z'FFFF0000', 4)
+      MASKH2 = INT(Z'0000FFFF', 4)
+      MASKE1 = INT(Z'FF000000', 4)
+      MASKE2 = INT(Z'00FF0000', 4)
+      MASKE3 = INT(Z'0000FF00', 4)
+      MASKE4 = INT(Z'000000FF', 4)
+      MCBMAS = INT(Z'40000000', 4)
       MAXDSN = NUMFCB
       MASKQ1 = MASKE1
       MASKQ2 = MASKE2
@@ -20,20 +20,20 @@
       MULQ1  = 2**24
       MULQ2  = 2**16
       MULQ3  = 2**8
-      IDSX   = '00EE0000'X
-      IDSP   = '000E0000'X
-      IDSC   = '000C0000'X
-      IDSRH  = '11000000'X
-      IDSRT  = '77000000'X
-      IDSSB  = '22000000'X
-      IDSSE  = '7F000000'X
-      IDSCH  = '3B000000'X
-      IDSCT  = '3F000000'X
-      IDSSH  = '4B000000'X
-      IDSST  = '4F000000'X
-      IDSSD  = 'DD000000'X
-      IDSEB  = 'EB000000'X
-      IDSEF  = 'EF000000'X
+      IDSX   = INT(Z'00EE0000', 4)
+      IDSP   = INT(Z'000E0000', 4)
+      IDSC   = INT(Z'000C0000', 4)
+      IDSRH  = INT(Z'11000000', 4)
+      IDSRT  = INT(Z'77000000', 4)
+      IDSSB  = INT(Z'22000000', 4)
+      IDSSE  = INT(Z'7F000000', 4)
+      IDSCH  = INT(Z'3B000000', 4)
+      IDSCT  = INT(Z'3F000000', 4)
+      IDSSH  = INT(Z'4B000000', 4)
+      IDSST  = INT(Z'4F000000', 4)
+      IDSSD  = INT(Z'DD000000', 4)
+      IDSEB  = INT(Z'EB000000', 4)
+      IDSEF  = INT(Z'EF000000', 4)
       NWRDEL( 1 ) = 1
       NWRDEL( 2 ) = 2
       NWRDEL( 3 ) = 2

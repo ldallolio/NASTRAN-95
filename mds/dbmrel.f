@@ -1,9 +1,9 @@
       SUBROUTINE DBMREL
+      INCLUDE   'DSIOF.COM'
 C********************************************************************
 C  DBMREL  -   RELEASES IN-MEMORY BLOCKS THAT ARE CURRENTLY
 C              ALLOCATED TO AN IN-MEMORY FILE
 C********************************************************************
-      INCLUDE   'DSIOF.COM'
       INCLUDE   'ZZZZZZ.COM'
       COMMON / SYSTEM / ISYSBF, IWR
       IF ( FCB( 9, IFILEX ) .EQ. 0 .OR. FCB( 10, IFILEX ) .EQ. 0 )

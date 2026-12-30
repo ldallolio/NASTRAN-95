@@ -1,6 +1,6 @@
         SUBROUTINE DSZBKK ( BLOCK, A )
-        INTEGER BLOCK(15), A(4)
       INCLUDE 'DSIOF.COM'
+        INTEGER BLOCK(15), A(4)
       INCLUDE 'XNSTRN.COM'
         ITYPIN = BLOCK( 13 )
         NWORDS = NWRDEL( ITYPIN )

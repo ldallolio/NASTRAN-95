@@ -14,9 +14,10 @@ C
       DATA    IBLANK/ 4H      /
 C
       WRITE (TEMP,10) RECORD
-      READ  (TEMP,20) ICHAR
+      DO 15 K = 1, 80
+      ICHAR(K) = TRANSFER(TEMP(K:K)//'   ', IBLANK)
+ 15   CONTINUE
  10   FORMAT (20A4)
- 20   FORMAT (80A1)
       RETURN
 C
       ENTRY XECODE

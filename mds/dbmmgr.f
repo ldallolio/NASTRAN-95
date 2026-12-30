@@ -1,4 +1,6 @@
       SUBROUTINE DBMMGR ( OPCODE )
+      INCLUDE    'DSIOF.COM'
+      INTEGER(KIND=C_INTPTR_T) LOCFX
 C*********************************************************************
 C        / FCB /
 C            FCB(1,I) - OPEN FLAG
@@ -69,7 +71,6 @@ C********************************************************************
       INTEGER    PCDB  / 4HPCDB /
       INTEGER    POOL  / 4HPOOL /
       INTEGER    XPDT  / 4HXPDT /
-      INCLUDE    'DSIOF.COM'
       COMMON / XFIST  / FIST(10)
       COMMON / XFIAT  / FIAT(10)
       COMMON / ZZZZZZ / MEM(4)

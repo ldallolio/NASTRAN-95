@@ -1,6 +1,6 @@
         SUBROUTINE BLDPKI ( A, I, FILE, BLOCK )
-      INTEGER BLOCK(15), A(4), FILE
       INCLUDE 'DSIOF.COM'
+      INTEGER BLOCK(15), A(4), FILE
       INCLUDE 'XNSTRN.COM'
       NAME   = FILE
       BLOCK( 15 ) = I

@@ -1,6 +1,6 @@
         SUBROUTINE ZBLPKI
-        INTEGER A
       INCLUDE 'DSIOF.COM'
+        INTEGER A
       INCLUDE 'PAKBLK.COM'
       INCLUDE 'XNSTRN.COM'
         COMMON / ZBLPKX / A(4), I

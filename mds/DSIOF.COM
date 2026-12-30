@@ -1,3 +1,4 @@
+      USE, INTRINSIC :: ISO_C_BINDING, ONLY : C_INTPTR_T
        PARAMETER  ( MAXPRI = 80, MAXFCB = 89 )
        COMMON / DSIO /  IEOR          
      *,         IOERR , IPRVOP, IRETRN, IRWORD, IDATAD          
@@ -14,9 +15,11 @@
         COMMON /DSDEVC/ NUMDEV, DEV(10)
         CHARACTER*2     DEV
         CHARACTER*80    MDSNAM     
-        COMMON /DBM   / IDBBAS, IDBFRE, IDBDIR, INDBAS, INDCLR, INDCBP
+        INTEGER(KIND=C_INTPTR_T) IDBBAS, IDBADR, IBASBF
+        COMMON /DBM   / IDBFRE, IDBDIR, INDBAS, INDCLR, INDCBP
      *,                 NBLOCK, LENALC, IOCODE, IFILEX, NAME,   MAXALC
-     *,                 MAXBLK, MAXDSK, IDBLEN, IDBADR, IBASBF, INDDIR 
-     *,                 NUMOPN, NUMCLS, NUMWRI, NUMREA, LENOPC   
+     *,                 MAXBLK, MAXDSK, IDBLEN, INDDIR
+     *,                 NUMOPN, NUMCLS, NUMWRI, NUMREA, LENOPC
+     *,                 IDBBAS, IDBADR, IBASBF
         INTEGER  FCB
         COMMON / FCB  / FCB(17,MAXFCB)

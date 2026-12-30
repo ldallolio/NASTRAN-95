@@ -1,4 +1,5 @@
         SUBROUTINE GNFIAT
+        INCLUDE           'DSIOF.COM'
 C
 C
 C    FORMAT OF THE MEMBER DATASET FILE CONTROL BLOCK (MDSFCB)
@@ -148,8 +149,6 @@ C
 *                 SOF   = 90
 * /////////////////////////////////////////////////////////////////
 C
-        INCLUDE           'NASNAMES.COM'
-        INCLUDE           'DSIOF.COM'
         INCLUDE           'GINOX.COM'
         COMMON / XFIAT  / IFUFA   , IFMXE   , IFCAE   , FIAT(640)
         COMMON / XPFIST / NPFIST
@@ -179,21 +178,20 @@ C
         DO 17 K = 1, 17
         FCB( K, I ) = 0
    17   CONTINUE
-        FCB( 7,I ) = 20000000
+        FCB( 7,I ) = 2000000000
    20   CONTINUE
         DO 30 I =1, 220
         IUNIT( I ) = 0
    30   CONTINUE
         IF (ANDF(4, IPERM) .EQ. 0) GO TO 40
-        MDSNAM( 8 ) = NPTP
-   40   MDSNAM( 7 ) = OPTP
+   40   CONTINUE
         DO 50 I = 1, NPFIST
         XFIAT( I ) = 4095
    50   CONTINUE
         DO 60 I = 7, 22
-        IF ( DSNAMES( I ) .EQ. 'none' ) GO TO 60
-        IF ( DSNAMES( I ) .EQ. 'NONE' ) GO TO 60
-        CALL DSINQR ( DSNAMES( I ), ISTAT, ISIZE )
+        IF ( MDSNAM( I ) .EQ. 'none' ) GO TO 60
+        IF ( MDSNAM( I ) .EQ. 'NONE' ) GO TO 60
+        CALL DSINQR ( MDSNAM( I ), ISTAT, ISIZE )
         IF (ISTAT.EQ.0) GO TO 60
         FCB( 3,I ) = 6
         FCB( 4,I ) = 1

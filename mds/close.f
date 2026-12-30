@@ -1,4 +1,5 @@
         SUBROUTINE CLOSE ( FILE, IOP )
+      INCLUDE 'DSIOF.COM'
 C***************************************************************
 C                          NOTICE
 C
@@ -6,7 +7,6 @@ C     THIS PROGRAM BELONGS TO RPK CORPORATION.  IT IS CONSIDERED
 C A TRADE SECRET AND IS NOT TO BE DIVULGED OR USED BY PARTIES
 C WHO HAVE NOT RECEIVED WRITTEN AUTHORIZATION FROM RPK.
 C***************************************************************
-      INCLUDE 'DSIOF.COM'
       INCLUDE 'XNSTRN.COM'
       INTEGER*2         IUNIT
       COMMON / DSUNIT / IUNIT( 220 )

@@ -1,8 +1,8 @@
       SUBROUTINE DBMDIA
+      INCLUDE  'DSIOF.COM'
 C********************************************************************
 C     DBMDIA - DUMPS THE IN MEMORY DATA BASE DIRECTORY
 C********************************************************************
-      INCLUDE  'DSIOF.COM'
       INCLUDE  'ZZZZZZ.COM'
       COMMON / SYSTEM / ISYSBF, IWR
       INTEGER           SCRATCH(2)

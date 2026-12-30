@@ -1,7 +1,7 @@
       SUBROUTINE DSWRIT ( IUNIT, BUFF, LEN, IREC, ICCERR )
+      INCLUDE          'DSIOF.COM'
       INTEGER           BUFF( LEN )
       COMMON / SYSTEM / SYSBUF, IWR
-      INCLUDE          'DSIOF.COM'
 c      print *,' dswrit,len,IREC,UNIT=',len,irec,iunit
       IF ( IREC .LE. 0 ) GO TO 701
       WRITE ( IUNIT, REC=IREC, IOSTAT=ISTAT, ERR=702 ) BUFF

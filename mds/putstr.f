@@ -1,4 +1,5 @@
         SUBROUTINE PUTSTR ( BLOCK )
+      INCLUDE 'DSIOF.COM'
 ********************************************************
 *
 *       FORMAT OF THE I/O MATRIX CONTROL TABLE
@@ -25,7 +26,6 @@
 *       15      -       ROW NUMBER ON INPUT (BLDPK)
 *
 **********************************************************************
-      INCLUDE 'DSIOF.COM'
       INCLUDE 'XNSTRN.COM'
         INTEGER BLOCK( 15 ), IDIV( 4 )
         DATA    IDIV / 1, 2, 1, 2 /

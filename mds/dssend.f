@@ -1,11 +1,11 @@
       SUBROUTINE DSSEND ( FILE )
+      INCLUDE 'DSIOF.COM'
 C
 C DSSEND (Dataset Set to End) will position a file to the end
 C to allow for closing a file for read and opening it for write
 C append.  This eliminates having to read sequentially to the end
 C of the file before closing for read.
 C
-      INCLUDE 'DSIOF.COM'
       INCLUDE 'XNSTRN.COM'
       INTEGER    FILE
       NAME  = FILE

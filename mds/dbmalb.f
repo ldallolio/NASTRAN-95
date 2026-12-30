@@ -1,4 +1,5 @@
       SUBROUTINE DBMALB ( LENREQ, INDEX )
+      INCLUDE 'DSIOF.COM'
 C********************************************************************
 C     DBMALB - ALLOCATES A MEMORY BLOCK OF LENGTH "LENREQ"
 C              FROM THE FREE CHAIN AND RETURNS THE
@@ -12,7 +13,6 @@ C         WORD 3  NUMBER OF WORDS AVAILABLE IN THIS FREE BLOCK
 C
 C     NOTE:  IDBFRE POINTS TO THE FIRST FREE BLOCK OF THE CHAIN
 C********************************************************************
-      INCLUDE 'DSIOF.COM'
       INCLUDE 'ZZZZZZ.COM'
       NEXT  = IDBFRE
       IF ( IDBFRE .EQ. 0 ) GO TO 701

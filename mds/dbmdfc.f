@@ -1,8 +1,8 @@
       SUBROUTINE DBMDFC
+      INCLUDE  'DSIOF.COM'
 C********************************************************************
 C     DBMDFC - DUMPS THE FREE CHAIN
 C********************************************************************
-      INCLUDE  'DSIOF.COM'
       INCLUDE  'ZZZZZZ.COM'
       COMMON / SYSTEM / ISYSBF, IWR
       WRITE ( IWR, 906 )
